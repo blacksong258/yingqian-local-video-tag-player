@@ -156,13 +156,25 @@ node scripts/launch-dev.js
 
 ### 4.3 准备外部二进制
 
-以下文件体积较大（合计约 200MB），**不随源码仓库提交**，请自行准备并放到项目根目录的 `bin/` 下（桌面版则随构建脚本放入 `影签.exe` 同级）：
+以下文件体积较大（合计约 250MB），**不随源码仓库提交**，已放在本仓库的 **[Releases · v1.0.0](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/tag/v1.0.0)** 中，可直接下载后放到对应位置：
 
-| 路径 | 用途 | 获取方式 |
-| --- | --- | --- |
-| `bin/ffmpeg.exe` | 抽帧生成缩略图、MSE 实时转封装/转码、转码缓存 | FFmpeg 官方 Windows 构建（GPL/LGPL 版本均可，需含 libx264、AAC 编码器） |
-| `bin/ffprobe.exe` | 读取时长、分辨率、编码等媒体信息 | 与 ffmpeg 同发行包 |
-| `bin/mpv/mpv.exe` | 桌面版原生播放内核（硬解、截图、画面调节） | mpv 官方 Windows 64 位构建（单文件即可） |
+| 路径 | 用途 | 下载（Release 附件） | 或自行获取 |
+| --- | --- | --- | --- |
+| `bin/mpv/mpv.exe` | 桌面版原生播放内核（硬解、截图、画面调节） | [mpv.exe](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0/mpv.exe)（v0.42.0，mpv 官方 Windows 64 位构建，单文件） | mpv 官方 Windows 64 位构建 |
+| `bin/ffmpeg.exe` | 抽帧生成缩略图、MSE 实时转封装/转码、转码缓存 | [ffmpeg.exe](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0/ffmpeg.exe)（6.1.1 essentials，含 libx264、AAC） | FFmpeg 官方 Windows 构建（需含 libx264、AAC） |
+| `bin/ffprobe.exe` | 读取时长、分辨率、编码等媒体信息 | [ffprobe.exe](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0/ffprobe.exe)（4.0.2） | 与 ffmpeg 同发行包 |
+
+各附件的 SHA-256 校验值与放置位置（含绿色版解压后的目录对照）见 [Release 说明](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/tag/v1.0.0)。用 PowerShell 一行即可放好：
+
+```powershell
+$r = "https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0"
+New-Item -ItemType Directory -Force bin\mpv | Out-Null
+Invoke-WebRequest "$r/mpv.exe"     -OutFile bin\mpv\mpv.exe
+Invoke-WebRequest "$r/ffmpeg.exe"  -OutFile bin\ffmpeg.exe
+Invoke-WebRequest "$r/ffprobe.exe" -OutFile bin\ffprobe.exe
+```
+
+> 这些是第三方官方构建的原样分发，遵循各自许可（mpv：GPLv2+/LGPLv2.1+；FFmpeg：LGPL/GPL），不在本项目 MIT 许可范围内。
 
 缺失时的行为：
 - 没有 `mpv.exe`：桌面版自动退回浏览器内核（MSE/ffmpeg）播放，功能仍可用但无硬解与 mpv 画面调节。
