@@ -127,7 +127,7 @@
 
 ### 4.1 直接使用绿色版（普通用户）
 
-> **下载**：[影签-v1.0.0-win64-绿色版.zip](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0/%E5%BD%B1%E7%AD%BE-v1.0.0-win64-%E7%BB%BF%E8%89%B2%E7%89%88.zip)（约 196.7 MB）——已内含 Electron 运行时、`mpv`、`ffmpeg` / `ffprobe` 与《使用说明.txt》，**解压即用**，无需安装 Node.js 或另行下载二进制。全部附件见 [Releases · v1.0.0](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/tag/v1.0.0)。
+> **下载**：[YingQian-v1.0.0-win64-portable.zip](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/download/v1.0.0/YingQian-v1.0.0-win64-portable.zip)（约 196.7 MB，解压得到 `影签\` 文件夹，内含 `影签.exe`）——已内含 Electron 运行时、`mpv`、`ffmpeg` / `ffprobe` 与《使用说明.txt》，**解压即用**，无需安装 Node.js 或另行下载二进制。全部附件见 [Releases · v1.0.0](https://github.com/blacksong258/yingqian-local-video-tag-player/releases/tag/v1.0.0)。
 
 1. 将绿色版文件夹解压到任意普通目录（建议 `D:\影签` 之类），**不要放进 `Program Files`**（无写入权限）。
 2. 双击 `影签.exe`，出现独立应用窗口（不打开系统浏览器，不依赖 Edge/Chrome，不需要 Node.js）。
