@@ -1,0 +1,27 @@
+{
+  "name": "yingqian-local-video-tag-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "影签 · 纯本地离线视频标签播放器（不上传文件）",
+  "main": "app/server.js",
+  "bin": "app/server.js",
+  "scripts": {
+    "start": "node app/server.js",
+    "build": "pkg . --targets node18-win-x64 --output dist/影签.exe && node scripts/make-gui.js dist/影签.exe",
+    "build:desktop": "node scripts/build-desktop.js"
+  },
+  "pkg": {
+    "assets": [
+      "app/public/**/*",
+      "app/tools/**/*"
+    ],
+    "scripts": false
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "pkg": "^5.8.1"
+  }
+}

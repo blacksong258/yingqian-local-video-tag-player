@@ -1,0 +1,8 @@
+{
+  "name": "yingqian",
+  "productName": "影签",
+  "version": "1.0.0",
+  "description": "影签 · 独立桌面视频标签播放器",
+  "main": "main.js",
+  "private": true
+}

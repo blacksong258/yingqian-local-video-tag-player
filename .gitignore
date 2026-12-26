@@ -1,0 +1,31 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-desktop/
+.tmp/
+
+# 运行时生成的外部二进制（体积大，自行下载，见 README「准备外部二进制」）
+bin/
+*.exe
+
+# 用户数据 / 存档 / 缓存
+data/
+影签存档/
+backups/
+data-location.json
+screenshots/
+edge-profile/
+electron-userdata/
+*.log
+*.bak
+*.old
+
+# 本地工具与设计稿
+.workbuddy/
+*.miora
+
+# 压缩包与系统杂项
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store
